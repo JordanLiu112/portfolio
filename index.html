@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Morgan — Data Scientist & Analytics Engineer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAFAFA',
+            ink: '#111827',
+            muted: '#6B7280',
+            hairline: '#E5E7EB',
+            accent: '#1D4ED8',
+            'accent-hover': '#1E40AF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle transitions for view switching and filter updates */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hairline row transition */
+    .project-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .project-row:hover {
+      background-color: #F3F4F6;
+    }
+
+    /* Print styling for clean resume/portfolio sharing */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col">
+
+    <!-- ==================== COMPACT HEADER / HERO ==================== -->
+    <header id="top" class="pt-12 pb-8 sm:pt-16 sm:pb-10 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+              Alex Morgan
+            </h1>
+            <span class="font-mono text-xs sm:text-sm text-muted">
+              Data Scientist &amp; Analytics Engineer
+            </span>
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+            I design reproducible ETL pipelines, applied statistical models, and decision-ready research reports. Focused on turning messy, high-volume operational data into measurable product and business outcomes.
+          </p>
+
+          <!-- Quick Horizontal Links -->
+          <nav aria-label="Primary links" class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-mono">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+               class="text-ink hover:text-accent transition-colors inline-flex items-center gap-1.5 group">
+              <span>GitHub</span>
+              <span class="text-muted group-hover:text-accent transition-colors">↗</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+               class="text-ink hover:text-accent transition-colors inline-flex items-center gap-1.5 group">
+              <span>LinkedIn</span>
+              <span class="text-muted group-hover:text-accent transition-colors">↗</span>
+            </a>
+            <a href="#" onclick="showToast('Resume PDF preview linked here — replace with your actual PDF URL.'); return false;"
+               class="text-ink hover:text-accent transition-colors inline-flex items-center gap-1.5 group">
+              <span>Resume (PDF)</span>
+              <span class="text-muted group-hover:text-accent transition-colors">↓</span>
+            </a>
+            <a href="mailto:alex.morgan@example.com"
+               class="text-ink hover:text-accent transition-colors inline-flex items-center gap-1.5 group">
+              <span>Email</span>
+              <span class="text-muted group-hover:text-accent transition-colors">→</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Subtle availability badge -->
+        <div class="shrink-0 flex sm:flex-col sm:items-end justify-between items-center pt-1">
+          <div class="inline-flex items-center gap-2 font-mono text-xs text-muted border border-hairline bg-white px-2.5 py-1 rounded">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Open to industry roles</span>
+          </div>
+          <span class="font-mono text-[11px] text-muted sm:mt-2">
+            Zurich / Remote
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: FILTERABLE PROJECT INDEX ==================== -->
+    <main id="index-view" class="py-8 sm:py-10 flex-1 fade-in">
+      <!-- Filter Bar & Count -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-hairline">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+          <button
+            data-filter="All"
+            class="filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-accent text-white border-accent"
+            role="tab"
+            aria-selected="true"
+          >
+            All
+          </button>
+          <button
+            data-filter="Engineering"
+            class="filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-transparent text-muted border-hairline hover:border-ink hover:text-ink"
+            role="tab"
+            aria-selected="false"
+          >
+            Engineering
+          </button>
+          <button
+            data-filter="Research"
+            class="filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-transparent text-muted border-hairline hover:border-ink hover:text-ink"
+            role="tab"
+            aria-selected="false"
+          >
+            Research
+          </button>
+          <button
+            data-filter="Analytics"
+            class="filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-transparent text-muted border-hairline hover:border-ink hover:text-ink"
+            role="tab"
+            aria-selected="false"
+          >
+            Analytics
+          </button>
+        </div>
+
+        <div class="font-mono text-xs text-muted">
+          Showing <span id="project-count" class="text-ink font-medium">4</span> of 4 artifacts
+        </div>
+      </div>
+
+      <!-- Desktop Table Column Labels -->
+      <div class="hidden md:grid md:grid-cols-12 gap-4 py-3 border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-muted">
+        <div class="col-span-1">Year</div>
+        <div class="col-span-6">Project &amp; Outcome</div>
+        <div class="col-span-3">Artifact &amp; Stack</div>
+        <div class="col-span-2 text-right">Actions</div>
+      </div>
+
+      <!-- Project List Rows -->
+      <div id="project-list" class="divide-y divide-hairline border-b border-hairline">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Secondary Note -->
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-muted">
+        <span>Click any row to open its executive summary, methodology, and artifact links.</span>
+        <span>Updated Dec 2026</span>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 2: EDITORIAL PROJECT DETAIL ==================== -->
+    <article id="detail-view" class="hidden py-8 sm:py-10 flex-1 fade-in">
+      <div class="max-w-[720px] mx-auto">
+        <!-- Back Button -->
+        <button
+          id="back-to-index"
+          class="inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-accent transition-colors mb-8 group"
+        >
+          <span class="group-hover:-translate-x-0.5 transition-transform">←</span>
+          <span>Back to Index</span>
+        </button>
+
+        <!-- Detail Header -->
+        <div class="border-b border-hairline pb-6">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span id="detail-year" class="font-mono text-xs text-muted"></span>
+            <span class="text-hairline">/</span>
+            <span id="detail-category" class="font-mono text-xs text-muted uppercase tracking-wider"></span>
+            <span id="detail-artifact-badge" class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline bg-white text-ink"></span>
+          </div>
+          <h2 id="detail-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-tight"></h2>
+          <p id="detail-subtitle" class="mt-3 text-base text-muted leading-relaxed"></p>
+        </div>
+
+        <!-- Top Metadata Block / TL;DR Box -->
+        <section aria-label="Project TL;DR" class="mt-8 border border-hairline bg-white rounded-md overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-hairline bg-[#F8F9FA] flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted font-medium">TL;DR / Metadata</span>
+            <span class="font-mono text-[11px] text-muted">30-second scan</span>
+          </div>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-hairline">
+            <div class="p-4 sm:border-b sm:border-r border-hairline">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Problem</dt>
+              <dd id="detail-problem" class="text-sm text-ink leading-snug"></dd>
+            </div>
+            <div class="p-4 sm:border-b border-hairline">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Methodology</dt>
+              <dd id="detail-methodology" class="text-sm text-ink leading-snug"></dd>
+            </div>
+            <div class="p-4 sm:border-r border-hairline">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Key Result</dt>
+              <dd id="detail-result" class="text-sm text-ink font-medium leading-snug"></dd>
+            </div>
+            <div class="p-4">
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Tech Stack</dt>
+              <dd id="detail-stack" class="font-mono text-xs text-ink leading-relaxed"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Executive Summary -->
+        <section class="mt-10">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-3">01 — Executive Summary</h3>
+          <div id="detail-summary" class="space-y-4 text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Architecture / Key Visual -->
+        <section class="mt-10">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-muted">02 — Architecture / Key Visual</h3>
+            <span id="detail-visual-caption" class="font-mono text-[11px] text-muted"></span>
+          </div>
+          <div id="detail-visual" class="border border-hairline bg-white rounded-md p-4 sm:p-6 overflow-x-auto">
+            <!-- Clean SVG Diagram / Chart rendered here -->
+          </div>
+        </section>
+
+        <!-- Artifact Access -->
+        <section class="mt-10 pt-8 border-t border-hairline">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-4">03 — Artifact Access</h3>
+          <div id="detail-actions" class="flex flex-wrap items-center gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== MINIMAL SINGLE-LINE FOOTER ==================== -->
+    <footer class="mt-auto py-8 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-xs text-muted">
+      <div>
+        &copy; 2026 Alex Morgan. Built as a scannable technical index.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#top" class="hover:text-accent transition-colors">Back to top ↑</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">GitHub</a>
+        <a href="mailto:alex.morgan@example.com" class="hover:text-accent transition-colors">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Subtle Notification Toast (Replaces alert()) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 max-w-sm bg-ink text-white font-mono text-xs px-4 py-3 rounded shadow-lg border border-white/10 opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  ></div>
+
+  <script>
+    /**
+     * Portfolio project dataset.
+     * Replace URLs, text, and metrics with your real project links and summaries.
+     */
+    const PROJECTS = [
+      {
+        id: 'etl-pipeline-spec',
+        year: '2026',
+        category: 'Engineering',
+        title: 'Multi-Source Clickstream ETL Pipeline',
+        impact: 'Cut daily warehouse ingestion latency by 64% and eliminated duplicate session records.',
+        artifactType: 'ETL Spec',
+        stack: ['Python', 'SQL', 'Airflow', 'dbt', 'PostgreSQL'],
+        githubUrl: 'https://github.com',
+        artifactUrl: '#',
+        artifactLabel: 'Read Full Tech Spec (PDF)',
+        tldr: {
+          problem: 'Legacy cron scripts took 4.2 hours to load event logs, frequently failing on schema drift and causing duplicate session keys in BI dashboards.',
+          methodology: 'Designed an idempotent bronze-silver-gold ELT architecture orchestrated via Apache Airflow with automated dbt data quality tests and dead-letter routing.',
+          result: 'Reduced end-to-end latency from 4.2h to 1.5h (-64%) with 99.8% SLA compliance across 12M daily rows.',
+          stack: 'Python 3.11 · SQL · Apache Airflow · dbt Core · PostgreSQL',
+        },
+        summary: [
+          'This technical specification documents the end-to-end redesign of a brittle batch ingestion pipeline powering product analytics across web and mobile clients. By separating raw extraction from SQL-based transformation, downstream analysts gained reliable, version-controlled data models.',
+          'Key engineering trade-offs included choosing incremental merge strategies over full-table refreshes for high-volume event tables, introducing schema-contract checks before staging loads, and automating Slack alerting on dbt test failures.'
+        ],
+        visualCaption: 'Fig 1. Idempotent Medallion ETL Architecture',
+        visualSvg: `
+          <svg viewBox="0 0 640 165" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ETL pipeline architecture diagram">
+            <style>
+              .box-title { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; fill: #111827; }
+              .box-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #6B7280; }
+              .stage-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #1D4ED8; font-weight: 500; }
+            </style>
+            <!-- Connector lines -->
+            <line x1="125" y1="80" x2="170" y2="80" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="285" y1="80" x2="330" y2="80" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="445" y1="80" x2="490" y2="80" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arrow)" />
+            <!-- Airflow orchestration bar -->
+            <rect x="170" y="12" width="275" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+            <text x="307" y="27" text-anchor="middle" class="stage-tag">Orchestrated by Apache Airflow (DAGs + Retries)</text>
+            <line x1="227" y1="36" x2="227" y2="50" stroke="#93C5FD" stroke-dasharray="3,2" stroke-width="1" />
+            <line x1="387" y1="36" x2="387" y2="50" stroke="#93C5FD" stroke-dasharray="3,2" stroke-width="1" />
+
+            <!-- Sources -->
+            <rect x="15" y="50" width="110" height="60" rx="5" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2" />
+            <text x="70" y="75" text-anchor="middle" class="box-title">Raw Sources</text>
+            <text x="70" y="92" text-anchor="middle" class="box-sub">Web · App · API</text>
+
+            <!-- Bronze -->
+            <rect x="170" y="50" width="115" height="60" rx="5" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
+            <text x="227" y="75" text-anchor="middle" class="box-title">Bronze (Raw)</text>
+            <text x="227" y="92" text-anchor="middle" class="box-sub">Append-only JSON</text>
+
+            <!-- Silver -->
+            <rect x="330" y="50" width="115" height="60" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2" />
+            <text x="387" y="75" text-anchor="middle" class="box-title">Silver (dbt)</text>
+            <text x="387" y="92" text-anchor="middle" class="box-sub">Deduped · Tested</text>
+
+            <!-- Gold -->
+            <rect x="490" y="50" width="130" height="60" rx="5" fill="#FAFAFA" stroke="#111827" stroke-width="1.2" />
+            <text x="555" y="75" text-anchor="middle" class="box-title">Gold Marts</text>
+            <text x="555" y="92" text-anchor="middle" class="box-sub">BI &amp; ML Features</text>
+
+            <!-- Dead letter queue -->
+            <rect x="330" y="128" width="115" height="26" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1" />
+            <text x="387" y="145" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#991B1B">Dead-Letter Queue</text>
+            <line x1="387" y1="110" x2="387" y2="128" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="2,2" />
+
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
+              </marker>
+            </defs>
+          </svg>
+        `
+      },
+      {
+        id: 'imrad-churn-paper',
+        year: '2025',
+        category: 'Research',
+        title: 'Survival Modeling of Subscription Churn Drivers',
+        impact: 'Identified a 14-day onboarding threshold linked to 2.1× higher annual retention.',
+        artifactType: 'IMRaD Paper',
+        stack: ['R', 'Python', 'Cox PH', 'XGBoost', 'LaTeX'],
+        githubUrl: 'https://github.com',
+        artifactUrl: '#',
+        artifactLabel: 'Open IMRaD Paper (PDF)',
+        tldr: {
+          problem: 'Standard binary churn classifiers ignored right-censored customer tenure, overestimating short-term risk for newer cohorts.',
+          methodology: 'Fitted stratified Cox Proportional Hazards and Kaplan-Meier models across 48,000 subscription accounts, validated via concordance index (C-index).',
+          result: 'Achieved 0.81 C-index and isolated early feature adoption as the strongest modifiable predictor of 12-month retention.',
+          stack: 'R (survival, survminer) · Python · XGBoost · LaTeX',
+        },
+        summary: [
+          'Written in standard IMRaD (Introduction, Methods, Results, and Discussion) format, this study evaluates time-to-event churn dynamics for a B2B SaaS platform. Unlike point-in-time logistic regression, survival analysis accurately accounts for active customers who have not yet churned.',
+          'Sensitivity analyses confirmed the proportional hazards assumption across pricing tiers. The Discussion section translates hazard ratios into prioritized onboarding interventions for product managers.'
+        ],
+        visualCaption: 'Fig 2. Kaplan-Meier Survival Curve by Onboarding Cohort',
+        visualSvg: `
+          <svg viewBox="0 0 640 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaplan-Meier survival curve comparison">
+            <style>
+              .axis { stroke: #CBD5E1; stroke-width: 1; }
+              .grid { stroke: #F1F5F9; stroke-width: 1; }
+              .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #6B7280; }
+              .leg { font-family: 'Inter', sans-serif; font-size: 10px; fill: #111827; }
+            </style>
+            <!-- Grid lines -->
+            <line x1="60" y1="30" x2="600" y2="30" class="grid" />
+            <line x1="60" y1="70" x2="600" y2="70" class="grid" />
+            <line x1="60" y1="110" x2="600" y2="110" class="grid" />
+            <line x1="60" y1="150" x2="600" y2="150" class="axis" />
+            <line x1="60" y1="20" x2="60" y2="150" class="axis" />
+
+            <!-- Y Labels -->
+            <text x="50" y="34" text-anchor="end" class="lbl">1.00</text>
+            <text x="50" y="74" text-anchor="end" class="lbl">0.75</text>
+            <text x="50" y="114" text-anchor="end" class="lbl">0.50</text>
+            <text x="50" y="154" text-anchor="end" class="lbl">0.25</text>
+
+            <!-- X Labels -->
+            <text x="60" y="168" text-anchor="middle" class="lbl">0 mo</text>
+            <text x="195" y="168" text-anchor="middle" class="lbl">3 mo</text>
+            <text x="330" y="168" text-anchor="middle" class="lbl">6 mo</text>
+            <text x="465" y="168" text-anchor="middle" class="lbl">9 mo</text>
+            <text x="600" y="168" text-anchor="middle" class="lbl">12 mo</text>
+
+            <!-- Active onboarding cohort (Accent blue) -->
+            <polyline fill="none" stroke="#1D4ED8" stroke-width="2"
+              points="60,30 105,30 105,36 195,36 195,44 280,44 280,50 380,50 380,56 490,56 490,62 600,62" />
+
+            <!-- Passive onboarding cohort (Muted gray) -->
+            <polyline fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="4,3"
+              points="60,30 95,30 95,48 160,48 160,68 240,68 240,88 330,88 330,104 440,104 440,122 600,122" />
+
+            <!-- Legend -->
+            <rect x="395" y="16" width="195" height="44" rx="4" fill="#FAFAFA" stroke="#E5E7EB" />
+            <line x1="408" y1="30" x2="430" y2="30" stroke="#1D4ED8" stroke-width="2" />
+            <text x="438" y="34" class="leg">Activated &le; 14 days (n=21k)</text>
+            <line x1="408" y1="48" x2="430" y2="48" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="438" y="52" class="leg">Late / No Activation (n=27k)</text>
+          </svg>
+        `
+      },
+      {
+        id: 'html-pricing-report',
+        year: '2025',
+        category: 'Analytics',
+        title: 'Interactive Regional Pricing Elasticity Report',
+        impact: 'Highlighted 3 underpriced metro tiers representing an estimated +$420k ARR uplift.',
+        artifactType: 'HTML Report',
+        stack: ['Python', 'Quarto', 'SQL', 'Plotly'],
+        githubUrl: 'https://github.com',
+        artifactUrl: '#',
+        artifactLabel: 'Open Live HTML Report',
+        tldr: {
+          problem: 'Flat national pricing left high-willingness-to-pay regions under-monetized while inflating churn in price-sensitive emerging markets.',
+          methodology: 'Built a reproducible Quarto HTML report combining SQL transaction cohorts with Bayesian hierarchical elasticity estimates and interactive sensitivity sliders.',
+          result: 'Identified 3 target metro tiers supporting +8–12% price adjustments with minimal projected conversion loss (+$420k ARR).',
+          stack: 'Python · Quarto HTML · DuckDB/SQL · Plotly',
+        },
+        summary: [
+          'Delivered as a self-contained HTML report built with Quarto, this analysis gives commercial leadership an interactive sandbox to inspect price elasticity across 14 regional markets without needing BI licenses.',
+          'Each section pairs concise executive takeaways with reproducible code toggles, data lineage notes, and bootstrapped 95% confidence intervals.'
+        ],
+        visualCaption: 'Fig 3. Estimated Price Elasticity Index by Tier',
+        visualSvg: `
+          <svg viewBox="0 0 640 185" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of regional price elasticity">
+            <style>
+              .bar-lbl { font-family: 'Inter', sans-serif; font-size: 11px; fill: #111827; font-weight: 500; }
+              .bar-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #6B7280; }
+            </style>
+            <!-- Row 1 -->
+            <text x="155" y="42" text-anchor="end" class="bar-lbl">Tier A — Metro Core</text>
+            <rect x="170" y="28" width="130" height="20" rx="3" fill="#1D4ED8" />
+            <text x="310" y="42" class="bar-val">-0.42 (Inelastic)</text>
+
+            <!-- Row 2 -->
+            <text x="155" y="78" text-anchor="end" class="bar-lbl">Tier B — Suburban</text>
+            <rect x="170" y="64" width="215" height="20" rx="3" fill="#3B82F6" />
+            <text x="395" y="78" class="bar-val">-0.78 (Moderate)</text>
+
+            <!-- Row 3 -->
+            <text x="155" y="114" text-anchor="end" class="bar-lbl">Tier C — Regional</text>
+            <rect x="170" y="100" width="310" height="20" rx="3" fill="#94A3B8" />
+            <text x="490" y="114" class="bar-val">-1.14 (Elastic)</text>
+
+            <!-- Row 4 -->
+            <text x="155" y="150" text-anchor="end" class="bar-lbl">Tier D — Emerging</text>
+            <rect x="170" y="136" width="370" height="20" rx="3" fill="#CBD5E1" />
+            <text x="550" y="150" class="bar-val">-1.41 (High)</text>
+
+            <!-- Baseline -->
+            <line x1="170" y1="18" x2="170" y2="168" stroke="#111827" stroke-width="1" />
+          </svg>
+        `
+      },
+      {
+        id: 'exec-ab-deck',
+        year: '2024',
+        category: 'Analytics',
+        title: 'Checkout Funnel A/B Test Readout Deck',
+        impact: 'Drove the rollout of a simplified 2-step checkout, lifting conversion by +3.4 pp.',
+        artifactType: 'Slide Deck',
+        stack: ['SQL', 'Python', 'SciPy', 'Google Slides'],
+        githubUrl: 'https://github.com',
+        artifactUrl: '#',
+        artifactLabel: 'View Slide Deck (PDF)',
+        tldr: {
+          problem: 'Mobile checkout abandonment hit 68% following a multi-page payment redesign, slowing quarterly revenue growth.',
+          methodology: 'Pre-registered a 4-week randomized A/B experiment (n=92,000 sessions) with CUPED variance reduction and guardrail metrics for refund rate and latency.',
+          result: '+3.4 percentage-point conversion lift (p < 0.001) with zero regression in average order value or support ticket volume.',
+          stack: 'SQL · Python (SciPy, Statsmodels) · Google Slides',
+        },
+        summary: [
+          'Structured specifically for VP-level stakeholders, this 12-slide executive deck distills experiment design, power calculations, and post-rollout revenue forecasts into crisp, decision-oriented visuals.',
+          'Includes an appendix covering sample ratio mismatch (SRM) checks, novelty effect diagnostics across weeks 1–4, and mobile OS segment breakdowns.'
+        ],
+        visualCaption: 'Fig 4. Treatment vs. Control Conversion Rate (95% CI)',
+        visualSvg: `
+          <svg viewBox="0 0 640 165" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A/B test conversion rate comparison with confidence intervals">
+            <style>
+              .ab-lbl { font-family: 'Inter', sans-serif; font-size: 11px; fill: #111827; font-weight: 500; }
+              .ab-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #6B7280; }
+            </style>
+            <!-- Axis -->
+            <line x1="160" y1="130" x2="580" y2="130" stroke="#CBD5E1" stroke-width="1" />
+            <text x="160" y="148" text-anchor="middle" class="ab-meta">28%</text>
+            <text x="300" y="148" text-anchor="middle" class="ab-meta">32%</text>
+            <text x="440" y="148" text-anchor="middle" class="ab-meta">36%</text>
+            <text x="580" y="148" text-anchor="middle" class="ab-meta">40%</text>
+
+            <!-- Control -->
+            <text x="145" y="54" text-anchor="end" class="ab-lbl">Control (4-step)</text>
+            <line x1="255" y1="50" x2="335" y2="50" stroke="#9CA3AF" stroke-width="2" />
+            <line x1="255" y1="44" x2="255" y2="56" stroke="#9CA3AF" stroke-width="2" />
+            <line x1="335" y1="44" x2="335" y2="56" stroke="#9CA3AF" stroke-width="2" />
+            <circle cx="295" cy="50" r="5" fill="#FFFFFF" stroke="#6B7280" stroke-width="2" />
+            <text x="350" y="54" class="ab-meta">31.8% [30.7, 32.9]</text>
+
+            <!-- Treatment -->
+            <text x="145" y="98" text-anchor="end" class="ab-lbl">Treatment (2-step)</text>
+            <line x1="380" y1="94" x2="452" y2="94" stroke="#1D4ED8" stroke-width="2" />
+            <line x1="380" y1="88" x2="380" y2="100" stroke="#1D4ED8" stroke-width="2" />
+            <line x1="452" y1="88" x2="452" y2="100" stroke="#1D4ED8" stroke-width="2" />
+            <circle cx="416" cy="94" r="5" fill="#1D4ED8" />
+            <text x="467" y="98" class="ab-meta" fill="#1D4ED8">35.2% (+3.4 pp)</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeFilter = 'All';
+
+    // DOM References
+    const projectListEl = document.getElementById('project-list');
+    const projectCountEl = document.getElementById('project-count');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const indexView = document.getElementById('index-view');
+    const detailView = document.getElementById('detail-view');
+    const backToIndexBtn = document.getElementById('back-to-index');
+    const toastEl = document.getElementById('toast');
+
+    /**
+     * Render the filtered project rows in the main index view.
+     */
+    function renderProjects() {
+      const filtered = activeFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === activeFilter);
+
+      projectCountEl.textContent = filtered.length;
+      projectListEl.innerHTML = '';
+
+      filtered.forEach(project => {
+        const row = document.createElement('div');
+        row.className = 'project-row py-5 px-2 -mx-2 rounded cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start fade-in';
+        row.setAttribute('tabindex', '0');
+        row.setAttribute('role', 'button');
+        row.setAttribute('aria-label', `Open summary for ${project.title}`);
+
+        row.addEventListener('click', (e) => {
+          // Ignore row click if user clicked an external action link directly
+          if (e.target.closest('a')) return;
+          openProjectDetail(project.id);
+        });
+
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectDetail(project.id);
+          }
+        });
+
+        const stackTags = project.stack.slice(0, 4).map(tech =>
+          `<span class="font-mono text-[11px] text-muted">${tech}</span>`
+        ).join('<span class="text-hairline mx-1">·</span>');
+
+        row.innerHTML = `
+          <!-- Year -->
+          <div class="md:col-span-1 font-mono text-xs text-muted pt-0.5">
+            ${project.year}
+          </div>
+
+          <!-- Title & 1-line Impact Summary -->
+          <div class="md:col-span-6 pr-2">
+            <h3 class="text-base font-semibold text-ink leading-snug group-hover:text-accent">
+              ${project.title}
+            </h3>
+            <p class="mt-1 text-sm font-medium text-muted leading-snug">
+              ${project.impact}
+            </p>
+          </div>
+
+          <!-- Artifact Badge & Tech Stack -->
+          <div class="md:col-span-3 flex flex-col items-start gap-2 pt-0.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline bg-white text-ink whitespace-nowrap">
+              ${project.artifactType}
+            </span>
+            <div class="flex flex-wrap items-center leading-tight">
+              ${stackTags}
+            </div>
+          </div>
+
+          <!-- Direct Action Links -->
+          <div class="md:col-span-2 flex md:flex-col items-center md:items-end justify-start gap-x-4 gap-y-1.5 pt-0.5 font-mono text-xs">
+            <button
+              type="button"
+              class="text-accent hover:text-accent-hover font-medium whitespace-nowrap transition-colors"
+            >
+              Read Summary →
+            </button>
+            <div class="flex items-center gap-3">
+              <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
+                 class="text-muted hover:text-ink transition-colors whitespace-nowrap">
+                GitHub
+              </a>
+              <a href="${project.artifactUrl}"
+                 onclick="showToast('Placeholder link for ${project.artifactType}. Replace artifactUrl in PROJECTS array.'); return false;"
+                 class="text-muted hover:text-ink transition-colors whitespace-nowrap">
+                View Artifact
+              </a>
+            </div>
+          </div>
+        `;
+
+        projectListEl.appendChild(row);
+      });
+    }
+
+    /**
+     * Open the editorial project detail view for a given project ID.
+     */
+    function openProjectDetail(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('detail-year').textContent = project.year;
+      document.getElementById('detail-category').textContent = project.category;
+      document.getElementById('detail-artifact-badge').textContent = project.artifactType;
+      document.getElementById('detail-title').textContent = project.title;
+      document.getElementById('detail-subtitle').textContent = project.impact;
+
+      document.getElementById('detail-problem').textContent = project.tldr.problem;
+      document.getElementById('detail-methodology').textContent = project.tldr.methodology;
+      document.getElementById('detail-result').textContent = project.tldr.result;
+      document.getElementById('detail-stack').textContent = project.tldr.stack;
+
+      document.getElementById('detail-summary').innerHTML = project.summary
+        .map(paragraph => `<p>${paragraph}</p>`)
+        .join('');
+
+      document.getElementById('detail-visual-caption').textContent = project.visualCaption;
+      document.getElementById('detail-visual').innerHTML = project.visualSvg;
+
+      document.getElementById('detail-actions').innerHTML = `
+        <a href="${project.artifactUrl}"
+           onclick="showToast('Replace this link with your hosted ${project.artifactType} file.'); return false;"
+           class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-mono text-xs font-medium px-4 py-2.5 rounded transition-colors">
+          <span>${project.artifactLabel}</span>
+          <span>↗</span>
+        </a>
+        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-white hover:bg-[#F3F4F6] text-ink border border-hairline font-mono text-xs font-medium px-4 py-2.5 rounded transition-colors">
+          <span>View GitHub Repo</span>
+          <span>↗</span>
+        </a>
+      `;
+
+      indexView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Return from project detail view to the main filterable index.
+     */
+    function closeProjectDetail() {
+      detailView.classList.add('hidden');
+      indexView.classList.remove('hidden');
+    }
+
+    /**
+     * Non-blocking toast notification helper.
+     */
+    let toastTimeout;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // Bind filter pill clicks
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.getAttribute('data-filter');
+
+        filterPills.forEach(p => {
+          const isSelected = p === pill;
+          p.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            p.className = 'filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-accent text-white border-accent';
+          } else {
+            p.className = 'filter-pill px-3 py-1.5 rounded text-xs font-mono font-medium transition-colors border bg-transparent text-muted border-hairline hover:border-ink hover:text-ink';
+          }
+        });
+
+        renderProjects();
+      });
+    });
+
+    // Bind back button
+    backToIndexBtn.addEventListener('click', closeProjectDetail);
+
+    // Initial render
+    renderProjects();
+  </script>
+</body>
+</html>
